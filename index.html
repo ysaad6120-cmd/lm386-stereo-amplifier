@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dual-Channel Stereo Audio Power Amplifier Using LM386</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand-title">Dual-Channel Stereo Audio Power Amplifier Using LM386</div>
+      <div class="header-actions">
+        <button class="btn" id="themeToggle">🌙 Dark Mode</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+    <nav id="navbar">
+      <a href="#team" class="active">Team &amp; Course</a>
+      <a href="#intro">1. Introduction</a>
+      <a href="#idea">2. Project Idea</a>
+      <a href="#theory">3. Theoretical Background</a>
+      <a href="#circuit">4. Circuit Diagram</a>
+      <a href="#components">5. Components</a>
+      <a href="#implementation">6. Implementation</a>
+      <a href="#calculations">7. Calculations</a>
+      <a href="#results">8. Results</a>
+      <a href="#applications">9. Applications</a>
+      <a href="#conclusion">10. Conclusion</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero / Team Section -->
+    <section id="team" class="card">
+      <span class="pill-badge">Electric Circuits (1) • Presentation Date: December 17, 2026</span>
+      <h1>Dual-Channel Stereo Audio Power Amplifier Using LM386</h1>
+      <p class="submitted-label">Submitted By:</p>
+      <div class="team-list">
+        <div class="team-member">Mazen Amr Saied <span class="team-id">(ID: 2520021)</span></div>
+        <div class="team-member">Youssef Mohamed Ali Othman <span class="team-id">(ID: 2520060)</span></div>
+        <div class="team-member">Youssef Mohamed Saad <span class="team-id">(ID: 2520003)</span></div>
+      </div>
+    </section>
+
+    <!-- 01 Introduction -->
+    <section id="intro" class="card">
+      <span class="pill-badge">01 • Introduction</span>
+      <h2>Introduction</h2>
+      <ul class="styled-list">
+        <li>Audio signals coming from portable devices (phones and laptops) have low electrical power and cannot drive speakers directly.</li>
+        <li>An audio power amplifier increases signal voltage and current so it can drive low-impedance loads (<span class="highlight">8Ω speakers</span>) cleanly.</li>
+        <li>The <span class="highlight">LM386</span> is a compact, low-voltage audio power IC well suited for battery-operated stereo circuits.</li>
+        <li>This project implements a <span class="highlight">dual-channel (stereo)</span> amplifier soldered on a copper perfboard inside a protective box.</li>
+      </ul>
+    </section>
+
+    <!-- 02 Project Idea -->
+    <section id="idea" class="card">
+      <span class="pill-badge">02 • Project Idea</span>
+      <h2>Project Idea</h2>
+      <ul class="styled-list">
+        <li><strong>Stereo Dual-Channel Design:</strong> Two independent LM386 amplifier channels (Left and Right) with separate <span class="copper-highlight">10kΩ</span> volume controls.</li>
+        <li><strong>Isolated Power + Common Ground:</strong> Two separate <span class="copper-highlight">9V DC batteries</span> feed the channels while sharing a single <span class="highlight">Common Ground (0V)</span> to prevent crosstalk and hum.</li>
+        <li><strong>Safe Switching &amp; Enclosure:</strong> A power switch on the positive rails stops battery drain when off, and all parts are mounted securely in an enclosure.</li>
+      </ul>
+    </section>
+
+    <!-- 03 Theoretical Background -->
+    <section id="theory" class="card">
+      <span class="pill-badge">03 • Theoretical Background</span>
+      <h2>Theoretical Background</h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>Default Voltage Gain (A<sub>v</sub> = 20)</h3>
+          <p>With Pins 1 and 8 left open, the LM386 amplifies the input signal by a default factor of <strong class="highlight">20 (26 dB)</strong> and supplies output current to an 8Ω speaker.</p>
+        </div>
+        <div class="info-box">
+          <h3>AC Coupling &amp; DC Blocking</h3>
+          <p>The <strong class="highlight">47μF</strong> input capacitor passes AC audio to Pin 3 while blocking DC, and the <strong class="highlight">470μF</strong> output capacitor blocks DC offset from reaching the speaker.</p>
+        </div>
+        <div class="info-box">
+          <h3>Output RC High-Pass Filter</h3>
+          <p>The <strong class="highlight">470μF</strong> capacitor and <strong class="highlight">8Ω</strong> speaker form a high-pass filter with cutoff frequency:</p>
+          <span class="formula">f<sub>c</sub> = 1 / (2π R<sub>L</sub> C<sub>out</sub>)</span>
+        </div>
+        <div class="info-box">
+          <h3>Decoupling &amp; Zobel Stability</h3>
+          <p>A <strong class="highlight">220μF</strong> capacitor across Pins 6 &amp; 4 smooths supply voltage, while <strong class="copper-highlight">47nF (2A473J) + 100Ω</strong> from Pin 5 to ground damps high-frequency oscillations.</p>
+        </div>
+      </div>
+
+      <!-- 18-Second Demo -->
+      <div class="demo-box">
+        <div class="demo-header">
+          <div>
+            <strong>18-Second Visual Principle Demo:</strong> How LM386 Amplifies AC Audio Using a 9V DC Supply
+            <span id="demoTimer" class="copper-highlight">00s / 18s</span>
+          </div>
+          <div class="demo-controls">
+            <button class="btn" id="demoPlayBtn">Pause</button>
+            <button class="btn" id="demoRestartBtn">Restart</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="demoProgress"></div>
+        </div>
+        <div class="demo-caption" id="demoStageText">
+          Stage 1 (0–6s): Weak AC audio enters Pin 3 through 47μF capacitor; 9V DC powers Pin 6.
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Circuit Diagram -->
+    <section id="circuit" class="card">
+      <span class="pill-badge">04 • Circuit Diagram</span>
+      <h2>Circuit Diagram</h2>
+      <p class="section-desc">
+        Schematic reflects exact build values: <span class="highlight">47μF</span> input coupling, <span class="highlight">220μF</span> supply decoupling (Pin 6 to Pin 4), <span class="highlight">470μF</span> output coupling (Pin 5 to Speaker), and <span class="copper-highlight">47nF (2A473J) + 100Ω</span> Zobel network.
+      </p>
+
+      <div class="schematic-wrapper">
+        <div class="schematic-title">DUAL-CHANNEL STEREO LM386 AMPLIFIER — SCHEMATIC DIAGRAM</div>
+        <svg viewBox="0 0 880 390" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Power & Switch Top Bus -->
+          <rect x="30" y="20" width="110" height="36" rx="6" fill="var(--bg-card)" stroke="var(--accent-secondary)" stroke-width="2"/>
+          <text x="85" y="43" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">BAT1 9V (+)</text>
+
+          <rect x="30" y="68" width="110" height="36" rx="6" fill="var(--bg-card)" stroke="var(--accent-secondary)" stroke-width="2"/>
+          <text x="85" y="91" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">BAT2 9V (+)</text>
+
+          <rect x="190" y="42" width="160" height="38" rx="6" fill="var(--accent-badge-bg)" stroke="var(--accent-primary)" stroke-width="2"/>
+          <text x="270" y="66" text-anchor="middle" fill="var(--accent-primary)" font-size="12" font-weight="bold">POWER SWITCH (+9V)</text>
+
+          <line x1="140" y1="38" x2="190" y2="55" stroke="var(--accent-secondary)" stroke-width="2"/>
+          <line x1="140" y1="86" x2="190" y2="68" stroke="var(--accent-secondary)" stroke-width="2"/>
+          <line x1="350" y1="61" x2="467" y2="61" stroke="var(--accent-secondary)" stroke-width="2"/>
+          <line x1="467" y1="61" x2="467" y2="115" stroke="var(--accent-secondary)" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="415" y="52" text-anchor="middle" fill="var(--accent-secondary)" font-size="11" font-weight="bold">+9V Supply Rails to Pin 6</text>
+
+          <!-- AUX Input -->
+          <rect x="30" y="165" width="95" height="75" rx="8" fill="var(--bg-card)" stroke="var(--accent-primary)" stroke-width="2"/>
+          <text x="77" y="198" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">3.5mm</text>
+          <text x="77" y="216" text-anchor="middle" fill="var(--accent-primary)" font-size="12" font-weight="bold">AUX IN</text>
+
+          <!-- Channel L Path -->
+          <polyline points="125,182 145,182 145,150 165,150" fill="none" stroke="var(--accent-primary)" stroke-width="2"/>
+          <rect x="165" y="134" width="85" height="32" rx="5" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5"/>
+          <text x="207" y="154" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="bold">RV1 10kΩ</text>
+
+          <line x1="250" y1="150" x2="285" y2="150" stroke="var(--accent-primary)" stroke-width="2"/>
+          <rect x="285" y="134" width="60" height="32" rx="5" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5"/>
+          <text x="315" y="154" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="bold">47μF</text>
+
+          <!-- U1 LM386 -->
+          <line x1="345" y1="150" x2="395" y2="150" stroke="var(--accent-primary)" stroke-width="2"/>
+          <rect x="395" y="115" width="145" height="85" rx="8" fill="var(--accent-badge-bg)" stroke="var(--accent-primary)" stroke-width="2.5"/>
+          <text x="467" y="142" text-anchor="middle" fill="var(--accent-primary)" font-size="13" font-weight="bold">U1 — LM386</text>
+          <text x="467" y="160" text-anchor="middle" fill="var(--text-secondary)" font-size="10">Pin 3 (+IN) | Pin 2 (-GND)</text>
+          <text x="467" y="176" text-anchor="middle" fill="var(--text-secondary)" font-size="10">Pin 6 (+9V) | Pin 4 (GND)</text>
+          <text x="467" y="191" text-anchor="middle" fill="var(--accent-secondary)" font-size="10" font-weight="bold">220μF Decoupling (6→4)</text>
+
+          <!-- Output L -->
+          <line x1="540" y1="150" x2="585" y2="150" stroke="var(--accent-primary)" stroke-width="2"/>
+          <rect x="585" y="134" width="65" height="32" rx="5" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5"/>
+          <text x="617" y="154" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="bold">470μF</text>
+
+          <line x1="650" y1="150" x2="715" y2="150" stroke="var(--accent-primary)" stroke-width="2"/>
+          <rect x="715" y="130" width="135" height="40" rx="6" fill="var(--bg-card)" stroke="var(--accent-primary)" stroke-width="2"/>
+          <text x="782" y="154" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">SPK L (8Ω, 2W)</text>
+
+          <!-- Zobel L -->
+          <line x1="562" y1="150" x2="562" y2="188" stroke="var(--accent-secondary)" stroke-width="1.8"/>
+          <rect x="545" y="185" width="135" height="24" rx="4" fill="var(--bg-card)" stroke="var(--accent-secondary)" stroke-width="1.5"/>
+          <text x="612" y="201" text-anchor="middle" fill="var(--accent-secondary)" font-size="10" font-weight="bold">47nF (2A473J) + 100Ω</text>
+
+          <!-- Channel R Path -->
+          <polyline points="125,222 145,222 145,255 165,255" fill="none" stroke="var(--accent-primary)" stroke-width="2"/>
+          <rect x="165" y="239" width="85" height="32" rx="5" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5"/>
+          <text x="207" y="259" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="bold">RV2 10kΩ</text>
+
+          <line x1="250" y1="255" x2="285" y2="255" stroke="var(--accent-primary)" stroke-width="2"/>
+          <rect x="285" y="239" width="60" height="32" rx="5" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5"/>
+          <text x="315" y="259" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="bold">47μF</text>
+
+          <!-- U2 LM386 -->
+          <line x1="345" y1="255" x2="395" y2="255" stroke="var(--accent-primary)" stroke-width="2"/>
+          <rect x="395" y="220" width="145" height="85" rx="8" fill="var(--accent-badge-bg)" stroke="var(--accent-primary)" stroke-width="2.5"/>
+          <text x="467" y="247" text-anchor="middle" fill="var(--accent-primary)" font-size="13" font-weight="bold">U2 — LM386</text>
+          <text x="467" y="265" text-anchor="middle" fill="var(--text-secondary)" font-size="10">Pin 3 (+IN) | Pin 2 (-GND)</text>
+          <text x="467" y="281" text-anchor="middle" fill="var(--text-secondary)" font-size="10">Pin 6 (+9V) | Pin 4 (GND)</text>
+          <text x="467" y="296" text-anchor="middle" fill="var(--accent-secondary)" font-size="10" font-weight="bold">220μF Decoupling (6→4)</text>
+
+          <!-- Output R -->
+          <line x1="540" y1="255" x2="585" y2="255" stroke="var(--accent-primary)" stroke-width="2"/>
+          <rect x="585" y="239" width="65" height="32" rx="5" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5"/>
+          <text x="617" y="259" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="bold">470μF</text>
+
+          <line x1="650" y1="255" x2="715" y2="255" stroke="var(--accent-primary)" stroke-width="2"/>
+          <rect x="715" y="235" width="135" height="40" rx="6" fill="var(--bg-card)" stroke="var(--accent-primary)" stroke-width="2"/>
+          <text x="782" y="259" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">SPK R (8Ω, 2W)</text>
+
+          <!-- Zobel R -->
+          <line x1="562" y1="255" x2="562" y2="293" stroke="var(--accent-secondary)" stroke-width="1.8"/>
+          <rect x="545" y="290" width="135" height="24" rx="4" fill="var(--bg-card)" stroke="var(--accent-secondary)" stroke-width="1.5"/>
+          <text x="612" y="306" text-anchor="middle" fill="var(--accent-secondary)" font-size="10" font-weight="bold">47nF (2A473J) + 100Ω</text>
+
+          <!-- Shared Common Ground Bus -->
+          <line x1="30" y1="340" x2="850" y2="340" stroke="var(--accent-primary)" stroke-width="3"/>
+          <line x1="77" y1="240" x2="77" y2="340" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <line x1="467" y1="305" x2="467" y2="340" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <line x1="612" y1="314" x2="612" y2="340" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <line x1="782" y1="275" x2="782" y2="340" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+          <rect x="110" y="350" width="660" height="28" rx="6" fill="var(--accent-badge-bg)" stroke="var(--accent-primary)" stroke-width="1.5"/>
+          <text x="440" y="368" text-anchor="middle" fill="var(--accent-primary)" font-size="11" font-weight="bold">
+            SHARED COMMON GROUND BUS (0V REFERENCE — BAT1-, BAT2-, AUX GND, PIN 2, PIN 4, SPK-)
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 05 Components -->
+    <section id="components" class="card">
+      <span class="pill-badge">05 • Components</span>
+      <h2>Components</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Value / Rating</th>
+              <th>Qty</th>
+              <th>Role in Circuit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LM386 IC</td>
+              <td>Audio Power Amplifier IC</td>
+              <td>2</td>
+              <td>Amplifies Left &amp; Right audio signals (A<sub>v</sub> = 20)</td>
+            </tr>
+            <tr>
+              <td>Input Coupling Cap</td>
+              <td>47μF</td>
+              <td>2</td>
+              <td>Passes AC audio to Pin 3 and blocks DC offset</td>
+            </tr>
+            <tr>
+              <td>Output Coupling Cap</td>
+              <td>470μF</td>
+              <td>2</td>
+              <td>Blocks DC offset at Pin 5; passes AC audio to speaker</td>
+            </tr>
+            <tr>
+              <td>Decoupling Cap</td>
+              <td>220μF (Pin 6 to Pin 4)</td>
+              <td>2</td>
+              <td>Filters supply noise and stabilizes 9V rail</td>
+            </tr>
+            <tr>
+              <td>Green Film Cap</td>
+              <td>47nF (<span class="copper-highlight">2A473J</span> → 100V, 47nF, ±5%)</td>
+              <td>2</td>
+              <td>Part of Zobel network with 100Ω resistor</td>
+            </tr>
+            <tr>
+              <td>Zobel Resistor</td>
+              <td>100Ω</td>
+              <td>2</td>
+              <td>Damps high-frequency oscillations from speaker load</td>
+            </tr>
+            <tr>
+              <td>Volume Potentiometer</td>
+              <td>10kΩ</td>
+              <td>2</td>
+              <td>Controls input signal level per channel</td>
+            </tr>
+            <tr>
+              <td>Speakers</td>
+              <td>8Ω, 2W</td>
+              <td>2</td>
+              <td>Produces stereo sound output</td>
+            </tr>
+            <tr>
+              <td>Batteries &amp; Switch</td>
+              <td>2 × 9V DC + Power Switch</td>
+              <td>3</td>
+              <td>Isolated channel power with positive-rail cutoff</td>
+            </tr>
+            <tr>
+              <td>Enclosure &amp; Board</td>
+              <td>Copper Perfboard, Solder, 3.5mm Jack, Box</td>
+              <td>1 Set</td>
+              <td>Clean soldering and protective housing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 06 Implementation -->
+    <section id="implementation" class="card">
+      <span class="pill-badge">06 • Implementation</span>
+      <h2>Implementation</h2>
+      <ol class="styled-list">
+        <li><strong>Soldering on Perfboard:</strong> Mounted and soldered both LM386 channels with their capacitors and resistors on a copper perfboard.</li>
+        <li><strong>Common Ground Connection:</strong> Tied both 9V battery negative terminals, AUX ground, Pins 2 &amp; 4, Zobel grounds, and speaker negatives together at 0V.</li>
+        <li><strong>Power &amp; Volume Wiring:</strong> Routed each +9V battery line through the power switch to Pin 6 and wired the 10kΩ potentiometers to the input stage.</li>
+        <li><strong>Box Assembly:</strong> Installed the perfboard, both 8Ω/2W speakers, knobs, AUX jack, and switch inside the enclosure.</li>
+      </ol>
+    </section>
+
+    <!-- 07 Calculations -->
+    <section id="calculations" class="card">
+      <span class="pill-badge">07 • Calculations</span>
+      <h2>Calculations</h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>1. Voltage Gain (A<sub>v</sub>)</h3>
+          <span class="formula">A<sub>v</sub> = 20 (26 dB, Pins 1 &amp; 8 Open)</span>
+          <p style="margin-top:8px;">If V<sub>in</sub> = 0.05 V<sub>peak</sub> → V<sub>out</sub> = 20 × 0.05 = <strong class="highlight">1.0 V<sub>peak</sub></strong></p>
+        </div>
+        <div class="info-box">
+          <h3>2. Cutoff Frequency (f<sub>c</sub>)</h3>
+          <span class="formula">f<sub>c</sub> = 1 / (2π · R<sub>L</sub> · C<sub>out</sub>)</span>
+          <p style="margin-top:8px;">f<sub>c</sub> = 1 / (2π × 8 × 470 × 10<sup>-6</sup>) ≈ <strong class="highlight">42.3 Hz</strong></p>
+        </div>
+        <div class="info-box">
+          <h3>3. Max Theoretical Power</h3>
+          <span class="formula">V<sub>peak(max)</sub> ≈ 9 / 2 = 4.5 V</span>
+          <p style="margin-top:8px;">P<sub>max</sub> ≈ 4.5<sup>2</sup> / (2 × 8) ≈ <strong class="highlight">1.27 W</strong></p>
+        </div>
+        <div class="info-box">
+          <h3>4. Supply Power (P<sub>DC</sub>)</h3>
+          <span class="formula">P<sub>DC</sub> = V<sub>CC</sub> × I<sub>avg</sub> = 9 × I<sub>avg</sub> (per channel)</span>
+          <p style="margin-top:8px;">Max theoretical output (1.27 W) stays safely below the 2 W speaker rating.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Results -->
+    <section id="results" class="card">
+      <span class="pill-badge">08 • Results</span>
+      <h2>Results</h2>
+      <ul class="styled-list">
+        <li><strong>Clear Stereo &amp; Bass Response:</strong> With <span class="highlight">470μF</span> output capacitors (f<sub>c</sub> ≈ 42.3 Hz), both 8Ω speakers delivered clear audio with strong low-frequency response.</li>
+        <li><strong>Low Noise &amp; Stability:</strong> The <span class="highlight">220μF</span> decoupling capacitors and <span class="copper-highlight">47nF (2A473J) + 100Ω</span> Zobel network prevented high-frequency oscillation and kept output clean.</li>
+        <li><strong>Independent Channel Control:</strong> Separate 9V batteries with a common ground and individual 10kΩ pots gave smooth volume control without cross-channel hum.</li>
+      </ul>
+    </section>
+
+    <!-- 09 Applications -->
+    <section id="applications" class="card">
+      <span class="pill-badge">09 • Applications</span>
+      <h2>Applications</h2>
+      <ul class="styled-list">
+        <li>Portable battery-powered stereo speaker unit for smartphones and laptops.</li>
+        <li>Compact desktop audio amplifier for everyday listening.</li>
+        <li>Hands-on lab model for studying AC/DC coupling, RC filtering, and audio amplification.</li>
+        <li>Sound output stage for DIY electronics and embedded projects.</li>
+      </ul>
+    </section>
+
+    <!-- 10 Conclusion -->
+    <section id="conclusion" class="card">
+      <span class="pill-badge">10 • Conclusion</span>
+      <h2>Conclusion</h2>
+      <ul class="styled-list">
+        <li>Built and tested a functional <span class="highlight">dual-channel LM386 stereo amplifier</span> using 9V DC batteries and 8Ω/2W speakers.</li>
+        <li>Confirmed the roles of the <span class="highlight">47μF</span>, <span class="highlight">220μF</span>, <span class="highlight">470μF</span>, and <span class="copper-highlight">47nF (2A473J)</span> capacitors in DC blocking, bass cutoff, and stability.</li>
+        <li>Practical behavior matched the theoretical gain (20), cutoff frequency (~42.3 Hz), and power (~1.27 W) calculations.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+/* =========================================
+   PCB & Circuit Engineering Palette
+   ========================================= */
+:root {
+  --bg-primary: #F4F7F5;
+  --bg-secondary: #E8EFEA;
+  --bg-card: #FFFFFF;
+  --border-color: #D1DDD6;
+
+  --accent-primary: #065F46;
+  --accent-primary-hover: #047857;
+  --accent-secondary: #D97706;
+  --accent-badge-bg: #ECFDF5;
+
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-inverse: #FFFFFF;
+
+  --shadow-sm: 0 2px 8px rgba(6, 95, 70, 0.06);
+  --shadow-md: 0 8px 24px rgba(6, 95, 70, 0.10);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0D1914;
+  --bg-secondary: #12211B;
+  --bg-card: #15261F;
+  --border-color: #233D32;
+
+  --accent-primary: #10B981;
+  --accent-primary-hover: #34D399;
+  --accent-secondary: #F59E0B;
+  --accent-badge-bg: rgba(16, 185, 129, 0.15);
+
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-inverse: #064E3B;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.50);
+}
+
+/* =========================================
+   Base & Reset
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* =========================================
+   Sticky Header & Navigation
+   ========================================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  padding: 12px 24px;
+}
+
+.header-top {
+  max-width: 1120px;
+  margin: 0 auto 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent-primary);
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  border-color: var(--accent-primary);
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary-hover);
+}
+
+nav {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  border-color: var(--accent-primary);
+}
+
+/* =========================================
+   Main Container & Cards
+   ========================================= */
+main {
+  max-width: 1120px;
+  margin: 28px auto 60px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--accent-primary);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.pill-badge {
+  display: inline-block;
+  background: var(--accent-badge-bg);
+  color: var(--accent-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 2.1rem;
+  line-height: 1.25;
+  margin-bottom: 18px;
+  color: var(--text-primary);
+}
+
+h2 {
+  font-size: 1.55rem;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+h3 {
+  font-size: 1.1rem;
+  color: var(--accent-primary);
+  margin-bottom: 6px;
+}
+
+.section-desc {
+  color: var(--text-secondary);
+}
+
+/* Team List */
+.submitted-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.team-member {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.team-id {
+  color: var(--accent-secondary);
+  margin-left: 6px;
+}
+
+/* Bullet & Ordered Lists */
+ul.styled-list,
+ol.styled-list {
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+ul.styled-list li strong,
+ol.styled-list li strong {
+  color: var(--text-primary);
+}
+
+.highlight {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.copper-highlight {
+  color: var(--accent-secondary);
+  font-weight: 700;
+}
+
+/* Grid Boxes for Theory & Calculations */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.info-box {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-secondary);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.info-box p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.formula {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  color: var(--accent-primary);
+  font-size: 0.92rem;
+}
+
+/* Interactive Demo Widget */
+.demo-box {
+  margin-top: 22px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.demo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#demoTimer {
+  margin-left: 8px;
+}
+
+.demo-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  transition: width 0.3s linear;
+}
+
+.demo-caption {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Schematic Container */
+.schematic-wrapper {
+  margin-top: 16px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.schematic-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  color: var(--accent-primary);
+  margin-bottom: 12px;
+}
+
+svg text {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Components Table */
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.94rem;
+}
+
+th {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  padding: 12px 14px;
+  font-weight: 600;
+}
+
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+td:first-child {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+tr:nth-child(even) td {
+  background: var(--bg-primary);
+}
+
+/* Print Styles */
+@media print {
+  header,
+  .demo-controls {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    border: 1px solid #CBD5E1;
+  }
+}
